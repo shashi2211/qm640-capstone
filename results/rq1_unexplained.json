@@ -1,0 +1,20 @@
+{
+  "n_flagged": 160,
+  "excess_threshold": 320.38,
+  "mean_excess": 415.12,
+  "flagged_ffs_benes": 939098,
+  "top_states": {
+    "TX": 16,
+    "AR": 9,
+    "LA": 8,
+    "NE": 8,
+    "CO": 7
+  },
+  "by_region": {
+    "South": 82,
+    "West": 37,
+    "Midwest": 37,
+    "Northeast": 4
+  },
+  "excess_dollars_total": 373237196.0
+}

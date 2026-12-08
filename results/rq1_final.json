@@ -1,0 +1,244 @@
+{
+  "table": [
+    {
+      "model": "Baseline (training mean)",
+      "train_r2": 0.0,
+      "cv_r2": -0.012,
+      "cv_sd": 0.011,
+      "test_r2": -0.002,
+      "train_rmse": 193.24,
+      "test_rmse": 188.26,
+      "test_mae": 148.43,
+      "rmse_gain_vs_baseline_pct": 0.0
+    },
+    {
+      "model": "OLS, 11 core features (original design)",
+      "train_r2": 0.219,
+      "cv_r2": 0.204,
+      "cv_sd": 0.037,
+      "test_r2": 0.173,
+      "train_rmse": 170.75,
+      "test_rmse": 171.07,
+      "test_mae": 132.8,
+      "rmse_gain_vs_baseline_pct": 9.1
+    },
+    {
+      "model": "Random Forest, 11 core features (original design)",
+      "train_r2": 0.497,
+      "cv_r2": 0.283,
+      "cv_sd": 0.035,
+      "test_r2": 0.246,
+      "train_rmse": 137.1,
+      "test_rmse": 163.28,
+      "test_mae": 124.15,
+      "rmse_gain_vs_baseline_pct": 13.3
+    },
+    {
+      "model": "OLS, expanded (22 numeric + state)",
+      "train_r2": 0.411,
+      "cv_r2": 0.367,
+      "cv_sd": 0.038,
+      "test_r2": 0.284,
+      "train_rmse": 148.33,
+      "test_rmse": 159.18,
+      "test_mae": 118.34,
+      "rmse_gain_vs_baseline_pct": 15.4
+    },
+    {
+      "model": "Ridge, expanded (alpha by CV)",
+      "train_r2": 0.411,
+      "cv_r2": 0.366,
+      "cv_sd": 0.037,
+      "test_r2": 0.283,
+      "train_rmse": 148.34,
+      "test_rmse": 159.22,
+      "test_mae": 118.31,
+      "rmse_gain_vs_baseline_pct": 15.4
+    },
+    {
+      "model": "Random Forest, expanded",
+      "train_r2": 0.575,
+      "cv_r2": 0.337,
+      "cv_sd": 0.027,
+      "test_r2": 0.278,
+      "train_rmse": 126.05,
+      "test_rmse": 159.79,
+      "test_mae": 120.98,
+      "rmse_gain_vs_baseline_pct": 15.1
+    },
+    {
+      "model": "LightGBM, expanded (tuned)",
+      "train_r2": 0.679,
+      "cv_r2": 0.372,
+      "cv_sd": 0.042,
+      "test_r2": 0.301,
+      "train_rmse": 109.47,
+      "test_rmse": 157.28,
+      "test_mae": 117.38,
+      "rmse_gain_vs_baseline_pct": 16.5
+    },
+    {
+      "model": "XGBoost, expanded (tuned) - BEST",
+      "train_r2": 0.746,
+      "cv_r2": 0.372,
+      "cv_sd": 0.042,
+      "test_r2": 0.317,
+      "train_rmse": 97.44,
+      "test_rmse": 155.47,
+      "test_mae": 116.13,
+      "rmse_gain_vs_baseline_pct": 17.4
+    }
+  ],
+  "ols": {
+    "k_predictors": 71,
+    "n_numeric": 22,
+    "n_state_dummies": 49,
+    "n_train": 2554,
+    "F": 24.73,
+    "F_p": 4.057061103035543e-232,
+    "df_model": 70,
+    "df_resid": 2483,
+    "r2_train": 0.411,
+    "adj_r2_train": 0.394,
+    "significant_numeric_p05": [
+      "suppliers_per_10k",
+      "log_ffs_benes",
+      "ER_VISITS_PER_1000_BENES",
+      "ACUTE_HOSP_READMSN_PCT",
+      "HH_EPISODES_PER_1000_BENES",
+      "EM_EVNTS_PER_1000_BENES",
+      "AMBLNC_EVNTS_PER_1000_BENES"
+    ],
+    "coefs": [
+      {
+        "feature": "ER_VISITS_PER_1000_BENES",
+        "beta_std": 18.8,
+        "p": 0.0
+      },
+      {
+        "feature": "log_ffs_benes",
+        "beta_std": 29.21,
+        "p": 0.0
+      },
+      {
+        "feature": "EM_EVNTS_PER_1000_BENES",
+        "beta_std": 49.73,
+        "p": 0.0
+      },
+      {
+        "feature": "HH_EPISODES_PER_1000_BENES",
+        "beta_std": 19.01,
+        "p": 0.0001
+      },
+      {
+        "feature": "suppliers_per_10k",
+        "beta_std": 54.11,
+        "p": 0.0003
+      },
+      {
+        "feature": "ACUTE_HOSP_READMSN_PCT",
+        "beta_std": -10.32,
+        "p": 0.0086
+      },
+      {
+        "feature": "AMBLNC_EVNTS_PER_1000_BENES",
+        "beta_std": -9.72,
+        "p": 0.0296
+      },
+      {
+        "feature": "OP_VISITS_PER_1000_BENES",
+        "beta_std": -7.61,
+        "p": 0.1003
+      },
+      {
+        "feature": "IP_CVRD_STAYS_PER_1000_BENES",
+        "beta_std": 9.85,
+        "p": 0.1076
+      },
+      {
+        "feature": "BENE_RACE_OTHR_PCT",
+        "beta_std": -16.8,
+        "p": 0.1177
+      },
+      {
+        "feature": "IRF_CVRD_STAYS_PER_1000_BENES",
+        "beta_std": 5.58,
+        "p": 0.1775
+      },
+      {
+        "feature": "median_hh_income",
+        "beta_std": -7.5,
+        "p": 0.2013
+      },
+      {
+        "feature": "BENE_DUAL_PCT",
+        "beta_std": -8.09,
+        "p": 0.2056
+      },
+      {
+        "feature": "BENE_RACE_WHT_PCT",
+        "beta_std": -31.95,
+        "p": 0.2396
+      },
+      {
+        "feature": "MA_PRTCPTN_RATE",
+        "beta_std": 5.53,
+        "p": 0.2903
+      },
+      {
+        "feature": "BENE_FEML_PCT",
+        "beta_std": -4.29,
+        "p": 0.376
+      },
+      {
+        "feature": "BENE_RACE_BLACK_PCT",
+        "beta_std": -9.03,
+        "p": 0.6491
+      },
+      {
+        "feature": "BENE_RACE_HSPNC_PCT",
+        "beta_std": -5.35,
+        "p": 0.7524
+      },
+      {
+        "feature": "poverty_rate",
+        "beta_std": -1.58,
+        "p": 0.7824
+      },
+      {
+        "feature": "BENE_AVG_AGE",
+        "beta_std": -1.33,
+        "p": 0.7877
+      },
+      {
+        "feature": "SNF_CVRD_STAYS_PER_1000_BENES",
+        "beta_std": 0.86,
+        "p": 0.8526
+      },
+      {
+        "feature": "HOSPC_CVRD_STAYS_PER_1000_BENES",
+        "beta_std": 0.65,
+        "p": 0.8798
+      }
+    ]
+  },
+  "xgb_params": {
+    "subsample": 0.8,
+    "reg_lambda": 10.0,
+    "n_estimators": 1200,
+    "min_child_weight": 1,
+    "max_depth": 5,
+    "learning_rate": 0.01,
+    "colsample_bytree": 0.6
+  },
+  "lgb_params": {
+    "subsample_freq": 1,
+    "subsample": 0.7,
+    "reg_lambda": 1.0,
+    "num_leaves": 15,
+    "n_estimators": 800,
+    "min_child_samples": 10,
+    "learning_rate": 0.01,
+    "colsample_bytree": 0.8
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "n_cells": 350,
+  "n_states": 50,
+  "k_predictors": 18,
+  "beta_hhi_per_1000": 0.0015,
+  "se_cluster": 0.0752,
+  "t": 0.02,
+  "p": 0.9837886121834962,
+  "ci95": [
+    -0.1458,
+    0.1488
+  ],
+  "pct_change_per_1000_hhi": 0.2,
+  "r2": 0.924,
+  "adj_r2": 0.92,
+  "access_spearman": {
+    "n_states": 50,
+    "rho": -0.18,
+    "p": 0.2107
+  }
+}

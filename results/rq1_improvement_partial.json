@@ -1,0 +1,152 @@
+{
+  "0a OLS, 11 features (region), 60% train  [REPORT]": {
+    "train_n": 1915,
+    "n_features": 9,
+    "train_r2": 0.207,
+    "test_r2": 0.173,
+    "test_rmse": 171.02,
+    "test_mae": 133.27,
+    "note": ""
+  },
+  "0b RF,  11 features (region), 60% train  [REPORT]": {
+    "train_n": 1915,
+    "n_features": 9,
+    "train_r2": 0.519,
+    "test_r2": 0.23,
+    "test_rmse": 165.07,
+    "test_mae": 126.09,
+    "note": ""
+  },
+  "1  RF,  11 features (region), 80% train": {
+    "train_n": 2554,
+    "n_features": 9,
+    "train_r2": 0.497,
+    "test_r2": 0.246,
+    "test_rmse": 163.29,
+    "test_mae": 124.16,
+    "note": ""
+  },
+  "2a OLS, state instead of region": {
+    "train_n": 2554,
+    "n_features": 9,
+    "train_r2": 0.351,
+    "test_r2": 0.25,
+    "test_rmse": 162.89,
+    "test_mae": 121.4,
+    "note": ""
+  },
+  "2b RF,  state instead of region": {
+    "train_n": 2554,
+    "n_features": 9,
+    "train_r2": 0.421,
+    "test_r2": 0.232,
+    "test_rmse": 164.78,
+    "test_mae": 124.58,
+    "note": ""
+  },
+  "3a OLS, + structural": {
+    "train_n": 2554,
+    "n_features": 13,
+    "train_r2": 0.374,
+    "test_r2": 0.272,
+    "test_rmse": 160.48,
+    "test_mae": 119.35,
+    "note": ""
+  },
+  "3b RF,  + structural": {
+    "train_n": 2554,
+    "n_features": 13,
+    "train_r2": 0.452,
+    "test_r2": 0.232,
+    "test_rmse": 164.78,
+    "test_mae": 126.1,
+    "note": ""
+  },
+  "4a OLS, + care intensity": {
+    "train_n": 2554,
+    "n_features": 23,
+    "train_r2": 0.411,
+    "test_r2": 0.284,
+    "test_rmse": 159.18,
+    "test_mae": 118.34,
+    "note": ""
+  },
+  "4b Ridge (CV alpha), + care intensity": {
+    "train_n": 2554,
+    "n_features": 23,
+    "train_r2": 0.41,
+    "test_r2": 0.282,
+    "test_rmse": 159.32,
+    "test_mae": 118.35,
+    "note": ""
+  },
+  "4c RF,  + care intensity": {
+    "train_n": 2554,
+    "n_features": 23,
+    "train_r2": 0.575,
+    "test_r2": 0.278,
+    "test_rmse": 159.8,
+    "test_mae": 120.98,
+    "note": ""
+  },
+  "lgb_best_params": {
+    "subsample_freq": 1,
+    "subsample": 0.7,
+    "reg_lambda": 1,
+    "num_leaves": 15,
+    "n_estimators": 800,
+    "min_child_samples": 10,
+    "learning_rate": 0.01,
+    "colsample_bytree": 0.8
+  },
+  "5a LightGBM (tuned), all features + state": {
+    "train_n": 2554,
+    "n_features": 23,
+    "train_r2": 0.679,
+    "test_r2": 0.3,
+    "test_rmse": 157.33,
+    "test_mae": 117.21,
+    "note": ""
+  },
+  "xgb_best_params": {
+    "subsample": 0.8,
+    "reg_lambda": 10,
+    "n_estimators": 1200,
+    "min_child_weight": 1,
+    "max_depth": 5,
+    "learning_rate": 0.01,
+    "colsample_bytree": 0.6
+  },
+  "5b XGBoost (tuned), all features + state": {
+    "train_n": 2554,
+    "n_features": 23,
+    "train_r2": 0.746,
+    "test_r2": 0.317,
+    "test_rmse": 155.47,
+    "test_mae": 116.13,
+    "note": ""
+  },
+  "6a XGBoost (tuned) on log target": {
+    "train_n": 2554,
+    "n_features": 23,
+    "train_r2": 0.675,
+    "test_r2": 0.319,
+    "test_rmse": 155.23,
+    "test_mae": 111.6,
+    "note": ""
+  },
+  "6b Ridge on log target": {
+    "train_n": 2554,
+    "n_features": 23,
+    "train_r2": 0.39,
+    "test_r2": 0.28,
+    "test_rmse": 159.57,
+    "test_mae": 113.95,
+    "note": ""
+  },
+  "7  Ensemble (XGBoost + LightGBM + Ridge)": {
+    "test_r2": 0.318,
+    "test_rmse": 155.29,
+    "test_mae": 115.83
+  }
+}

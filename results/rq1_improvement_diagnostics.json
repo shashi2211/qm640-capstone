@@ -1,0 +1,103 @@
+{
+  "reliability_by_size": [
+    {
+      "size_band": "<1k",
+      "counties": 548.0,
+      "r_2023_vs_2024": 0.374
+    },
+    {
+      "size_band": "1k-2.5k",
+      "counties": 865.0,
+      "r_2023_vs_2024": 0.481
+    },
+    {
+      "size_band": "2.5k-5k",
+      "counties": 668.0,
+      "r_2023_vs_2024": 0.43
+    },
+    {
+      "size_band": "5k-10k",
+      "counties": 447.0,
+      "r_2023_vs_2024": 0.422
+    },
+    {
+      "size_band": "10k+",
+      "counties": 611.0,
+      "r_2023_vs_2024": 0.612
+    }
+  ],
+  "final_test": {
+    "r2": 0.317,
+    "rmse": 155.47,
+    "mae": 116.13,
+    "train_r2": 0.746
+  },
+  "test_r2_min_0_benes": {
+    "n": 632,
+    "r2": 0.316
+  },
+  "test_r2_min_1000_benes": {
+    "n": 525,
+    "r2": 0.325
+  },
+  "test_r2_min_2500_benes": {
+    "n": 341,
+    "r2": 0.388
+  },
+  "test_r2_min_5000_benes": {
+    "n": 191,
+    "r2": 0.378
+  },
+  "test_r2_beneficiary_weighted": 0.497,
+  "cv5_final": {
+    "mean": 0.373,
+    "sd": 0.047,
+    "folds": [
+      0.313,
+      0.327,
+      0.441,
+      0.391,
+      0.392
+    ]
+  },
+  "cv5_report_rf": {
+    "mean": 0.285,
+    "sd": 0.043,
+    "folds": [
+      0.243,
+      0.263,
+      0.367,
+      0.265,
+      0.288
+    ]
+  },
+  "forecast_with_prior_year": {
+    "r2": 0.449,
+    "rmse": 139.59
+  },
+  "permutation_importance": {
+    "EM_EVNTS_PER_1000_BENES": 0.0815,
+    "HH_EPISODES_PER_1000_BENES": 0.072,
+    "state": 0.0358,
+    "BENE_RACE_HSPNC_PCT": 0.0134,
+    "OP_VISITS_PER_1000_BENES": 0.013,
+    "log_ffs_benes": 0.013,
+    "IRF_CVRD_STAYS_PER_1000_BENES": 0.0127,
+    "median_hh_income": 0.0112,
+    "BENE_RACE_WHT_PCT": 0.0109,
+    "AMBLNC_EVNTS_PER_1000_BENES": 0.0102,
+    "BENE_DUAL_PCT": 0.0071,
+    "suppliers_per_10k": 0.0068,
+    "BENE_FEML_PCT": 0.0055,
+    "ACUTE_HOSP_READMSN_PCT": 0.0038,
+    "HOSPC_CVRD_STAYS_PER_1000_BENES": 0.0038,
+    "BENE_AVG_AGE": 0.0038,
+    "ER_VISITS_PER_1000_BENES": 0.0037,
+    "MA_PRTCPTN_RATE": 0.0026,
+    "SNF_CVRD_STAYS_PER_1000_BENES": 0.0025,
+    "IP_CVRD_STAYS_PER_1000_BENES": 0.0024,
+    "BENE_RACE_BLACK_PCT": 0.0006,
+    "poverty_rate": 0.0005,
+    "BENE_RACE_OTHR_PCT": -0.002
+  }
+}
