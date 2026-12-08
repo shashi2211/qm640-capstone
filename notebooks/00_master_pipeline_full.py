@@ -26,6 +26,7 @@ from statsmodels.stats.outliers_influence import variance_inflation_factor
 sns.set_style("whitegrid")
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "axes.titlesize": 12, "axes.labelsize": 11})
 DATA = "data/"
+RAW = "data/raw/"
 FIG = "figures/"
 RESULTS = {}
 
@@ -33,7 +34,7 @@ def safe_title(t, w=46): return "\n".join(textwrap.wrap(t, width=w))
 def save(n): plt.tight_layout(); plt.savefig(FIG+n, dpi=200, bbox_inches="tight"); plt.close()
 
 def load_parts(pattern, usecols=None):
-    files = sorted(glob.glob(DATA + pattern))
+    files = sorted(glob.glob(RAW + pattern))
     dfs = [pd.read_csv(f, usecols=usecols, low_memory=False) for f in files]
     return pd.concat(dfs, ignore_index=True), files
 
@@ -44,7 +45,7 @@ geo_raw, geo_files = load_parts("geographic_variation_full_part_*.csv")
 sup_raw, sup_files = load_parts("Medicare_DME_Devices_Supplies_by_Supplier_2024_part_*.csv")
 ref_cols = ["Rfrg_Prvdr_State_Abrvtn", "RBCS_Desc", "HCPCS_CD", "Tot_Suplrs", "Tot_Suplr_Clms", "Tot_Suplr_Srvcs", "Avg_Suplr_Mdcr_Pymt_Amt"]
 ref_raw, ref_files = load_parts("Medicare_DME_Devices_Supplies_by_Referring_Provider_and_Service_2024_part_*.csv", usecols=ref_cols)
-acs = pd.read_csv(DATA + "acs5_2023_county.csv")
+acs = pd.read_csv(RAW + "acs5_2023_county.csv")
 
 RESULTS["raw_shapes"] = {"geographic_variation_files": len(geo_files), "geographic_variation_rows": geo_raw.shape,
                           "dme_supplier_files": len(sup_files), "dme_supplier_rows": sup_raw.shape,

@@ -18,6 +18,7 @@ from statsmodels.stats.outliers_influence import variance_inflation_factor
 sns.set_style("whitegrid")
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "axes.titlesize": 12, "axes.labelsize": 11})
 DATA = "data/"
+RAW = "data/raw/"
 FIG = "figures/"
 
 def safe_title(t, w=46): return "\n".join(textwrap.wrap(t, width=w))
@@ -31,7 +32,7 @@ supplier = pd.read_csv(DATA + "clean_supplier.csv")
 order = ["Northeast","Midwest","South","West"]
 
 ref_cols = ["Rfrg_Prvdr_State_Abrvtn", "RBCS_Desc", "Tot_Suplr_Clms", "Avg_Suplr_Mdcr_Pymt_Amt"]
-ref_files = sorted(glob.glob(DATA + "Medicare_DME_Devices_Supplies_by_Referring_Provider_and_Service_2024_part_*.csv"))
+ref_files = sorted(glob.glob(RAW + "Medicare_DME_Devices_Supplies_by_Referring_Provider_and_Service_2024_part_*.csv"))
 ref_raw = pd.concat([pd.read_csv(f, usecols=ref_cols, low_memory=False) for f in ref_files], ignore_index=True)
 
 region_map = {}
